@@ -27,15 +27,14 @@ ingressRoute:
       namespace: default
 harbor:
   externalURL: https://harbor.dev.raulstechtips.dev
-  # 2 replicas because the dev cluster is low on resources (chart default is 3).
   portal:
-    replicas: 2
+    replicas: 3
   core:
-    replicas: 2
+    replicas: 3
   jobservice:
-    replicas: 2
+    replicas: 3
   registry:
-    replicas: 2
+    replicas: 3
   persistence:
     imageChartStorage:
       s3:
