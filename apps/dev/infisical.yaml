@@ -19,11 +19,11 @@ ingressRoute:
 # Values for the upstream chart (used as-is, no alias).
 infisical-standalone:
   infisical:
-    replicaCount: 2
+    replicaCount: 3
     image:
       # Private build carrying the enterprise options.
       repository: ghcr.io/raulstechtips/secrets-manager
-      tag: "v0.166.9-release-52dd674-2"
+      tag: "v0.167.0-release-18b416f-2"
       imagePullSecrets:
         - name: github-registry-secret
     kubeSecretRef: infisical-bootstrap
