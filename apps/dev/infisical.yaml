@@ -12,7 +12,7 @@ smtp:
 ingressRoute:
   enabled: true
   host: infisical.dev.raulstechtips.dev
-  tlsSecretName: prod-raulstechtips-tls
+  tlsSecretName: dev-raulstechtips-tls
   middlewares:
     - name: default-headers
       namespace: default
@@ -23,7 +23,7 @@ infisical-standalone:
     image:
       # Private build carrying the enterprise options.
       repository: ghcr.io/raulstechtips/secrets-manager
-      tag: "v0.164.0-release-28b322e-1"
+      tag: "v0.167.8-release-71eef64-1"
       imagePullSecrets:
         - name: github-registry-secret
     kubeSecretRef: infisical-bootstrap
