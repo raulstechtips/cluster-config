@@ -19,7 +19,7 @@ ingressRoute:
 # Values for the upstream chart (used as-is, no alias).
 infisical-standalone:
   infisical:
-    replicaCount: 3
+    replicaCount: 2
     image:
       # Private build carrying the enterprise options.
       repository: ghcr.io/raulstechtips/secrets-manager
