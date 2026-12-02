@@ -11,6 +11,8 @@ githubAppSecret:
 limitRange:
   enabled: true
 gha-runner-scale-set:
+  # Up to 3 parallel runners. Anti-affinity keeps one runner per node.
+  maxRunners: 3
   # Only this release uses Docker in Docker.
   containerMode:
     type: dind
