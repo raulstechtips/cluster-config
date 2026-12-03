@@ -8,10 +8,6 @@ wildcardCertificates:
     secretName: dev-serenewealth-tls
     domain: dev.serenewealth.io
     issuer: letsencrypt-production
-  - name: live-raulstechtips
-    secretName: live-raulstechtips-tls
-    domain: raulstechtips.dev
-    issuer: letsencrypt-production
   - name: dev-raulstechtips
     secretName: dev-raulstechtips-tls
     domain: dev.raulstechtips.dev
