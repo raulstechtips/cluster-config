@@ -1,4 +1,3 @@
-# Same replicas and resources as the DEV operator (cnpg-system/cnpg-controller-manager).
 replicaCount: 2
 resources:
   requests:
