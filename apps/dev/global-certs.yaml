@@ -12,25 +12,13 @@ wildcardCertificates:
     secretName: live-raulstechtips-tls
     domain: raulstechtips.dev
     issuer: letsencrypt-production
-  - name: prod-raulstechtips
-    secretName: prod-raulstechtips-tls
-    domain: prod.raulstechtips.dev
-    issuer: letsencrypt-production
-  - name: stage-raulstechtips
-    secretName: stage-raulstechtips-tls
-    domain: stage.raulstechtips.dev
-    issuer: letsencrypt-staging
-  - name: uat-raulstechtips
-    secretName: uat-raulstechtips-tls
-    domain: uat.raulstechtips.dev
-    issuer: letsencrypt-production
   - name: dev-raulstechtips
     secretName: dev-raulstechtips-tls
     domain: dev.raulstechtips.dev
     issuer: letsencrypt-production
 infisical:
   projectSlug: k3s-ntpo
-  environmentSlug: prod
+  environmentSlug: dev
   push:
     hostAPI: https://infisical.dev.raulstechtips.dev/api
     credentialsRef:
