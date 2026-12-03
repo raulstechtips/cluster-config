@@ -84,18 +84,22 @@ infisical-standalone:
       # Private IP address not allowed for relay, have to set this variable.
       - name: ALLOW_INTERNAL_IP_CONNECTIONS
         value: "true"
+      # Own CNPG cluster from the chart's cnpg-cluster dependency. CNPG generates infisical-cnpg-cluster-app.
       - name: DB_HOST
-        value: pg-prod-rw.prod.svc.cluster.local
+        value: infisical-cnpg-cluster-rw.infisical.svc.cluster.local
       - name: DB_PORT
         value: "5432"
       - name: DB_NAME
-        value: pg-infisical
+        value: app
       - name: DB_USER
-        value: infisical-pg-admin
+        valueFrom:
+          secretKeyRef:
+            name: infisical-cnpg-cluster-app
+            key: username
       - name: DB_PASSWORD
         valueFrom:
           secretKeyRef:
-            name: pg-infisical-database-credentials-secret
+            name: infisical-cnpg-cluster-app
             key: password
       - name: DB_SSL_ROOT_CERT
         value: /etc/custom-certs/postgres-ca.crt
