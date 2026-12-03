@@ -10,7 +10,7 @@ metadata:
 spec:
   project: platform
   sources:
-    - repoURL: ghcr.io/raulstechtips/charts/argocd
+    - repoURL: ghcr.io/raulstechtips/charts
       chart: argocd
       targetRevision: 0.2.0-main-4519304-5
       helm:
