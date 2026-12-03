@@ -1,0 +1,8 @@
+# Same replicas and resources as the DEV operator (cnpg-system/cnpg-controller-manager).
+replicaCount: 2
+resources:
+  requests:
+    cpu: 100m
+    memory: 100Mi
+  limits:
+    memory: 256Mi
