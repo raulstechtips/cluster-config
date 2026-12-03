@@ -1,0 +1,25 @@
+# Bootstrap for the prod cluster. Apply once by hand:
+#   kubectl apply -f bootstrap/prod.yaml
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: git-controller
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/raulstechtips/cluster-config.git
+    targetRevision: main
+    path: argo/prod
+    directory:
+      recurse: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  # Auto-sync with selfHeal. Prune stays off: deleting a file in argo/dev/
+  # does not delete the Application. Remove it by hand after a check.
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true

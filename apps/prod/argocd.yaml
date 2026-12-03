@@ -1,0 +1,29 @@
+# Infisical connection for externalRegistrySecrets.
+# infisical:
+  # authRef:
+  #   name: infisical-dev-universal-auth
+  #   namespace: default
+  # projectSlug: k3s-ntpo
+
+# Argo CD repository credentials, synced from Infisical.
+# externalRegistrySecrets:
+#   - name: ghcr-raulstechtips-charts-auth
+#     type: helm
+#     enableOCI: true
+#     url: ghcr.io/raulstechtips/charts
+#     environmentSlug: prod
+#     secretPath: /registries/ghcr
+#     usernameKey: GHCR_USERNAME
+#     passwordKey: GHCR_TOKEN
+#   - name: harbor-raulstechtips-charts-auth
+#     type: helm
+#     enableOCI: true
+#     url: harbor.dev.raulstechtips.dev/raulstechtips/charts
+#     environmentSlug: prod
+#     secretPath: /registries/harbor
+#     usernameKey: HARBOR_USERNAME
+#     passwordKey: HARBOR_PASSWORD
+ingressRoute:
+  enabled: false
+#   host: argocd.prod.raulstechtips.dev
+#   tlsSecretName: prod-raulstechtips-tls

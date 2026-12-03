@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  description: Platform apps managed by the git-controller
+  sourceRepos:
+    - https://github.com/raulstechtips/cluster-config.git
+    - ghcr.io/raulstechtips/charts
+    - harbor.dev.raulstechtips.dev/raulstechtips/charts
+    - https://charts.jetstack.io
+    - https://emberstack.github.io/helm-charts
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: '*'
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
