@@ -18,8 +18,8 @@ cnpg-cluster:
     limits:
       cpu: "5"
       memory: 3Gi
-  requests:
-    memory: 1Gi
+    requests:
+      memory: 1Gi
   storage:
     storageClass: longhorn-storage-class-cnpg
   walStorage:
