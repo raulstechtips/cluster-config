@@ -21,6 +21,10 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: infisical
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
   revisionHistoryLimit: 10
   # The chart stamps updatedAt on every render. Argo CD must not treat that as drift.
   ignoreDifferences:
