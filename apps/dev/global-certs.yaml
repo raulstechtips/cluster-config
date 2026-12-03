@@ -16,7 +16,7 @@ infisical:
   projectSlug: k3s-ntpo
   environmentSlug: dev
   push:
-    hostAPI: https://infisical.dev.raulstechtips.dev/api
+    hostAPI: https://infisical.prod.raulstechtips.dev/api
     credentialsRef:
       name: universal-auth-credentials
       namespace: infisical

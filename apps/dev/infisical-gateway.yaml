@@ -11,7 +11,7 @@ enrollmentSecret:
 infisical-gateway:
   gateway:
     name: dev-infisical-gateway-1
-    domain: https://infisical.dev.raulstechtips.dev
+    domain: https://infisical.prod.raulstechtips.dev
     relayName: dev-infisical-relay-1
     enrollment:
       method: token
