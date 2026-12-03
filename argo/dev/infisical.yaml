@@ -13,7 +13,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: infisical
-      targetRevision: 0.2.0-feature-devsecops-213-63fdc43-3387630-1
+      targetRevision: 0.2.0-main-aa830b0-6
       helm:
         releaseName: infisical
         valueFiles:
