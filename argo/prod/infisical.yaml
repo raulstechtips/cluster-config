@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: infisical
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false
+spec:
+  project: platform
+  sources:
+    - repoURL: ghcr.io/raulstechtips/charts
+      chart: infisical
+      targetRevision: 0.2.0-main-aa830b0-6
+      helm:
+        releaseName: infisical
+        valueFiles:
+          - $values/apps/prod/infisical.yaml
+    - repoURL: https://github.com/raulstechtips/cluster-config.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: infisical
+  revisionHistoryLimit: 10
+  # The chart stamps updatedAt on every render. Argo CD must not treat that as drift.
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: infisical-infisical-standalone-infisical
+      namespace: infisical
+      jqPathExpressions:
+        - .metadata.annotations.updatedAt
+        - .spec.template.metadata.annotations.updatedAt
