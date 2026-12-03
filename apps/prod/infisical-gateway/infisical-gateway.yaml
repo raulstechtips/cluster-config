@@ -1,0 +1,29 @@
+# Values shared by PROD gateways 1-3. No secret values here.
+infisical:
+  authRef:
+    name: infisical-dev-universal-auth
+    namespace: default
+  projectSlug: k3s-ntpo
+  environmentSlug: prod
+enrollmentSecret:
+  enabled: true
+  recursive: false
+loadBalancer:
+  enabled: true
+infisical-gateway:
+  gateway:
+    domain: https://infisical.prod.raulstechtips.dev
+    enrollment:
+      method: token
+  persistence:
+    storageClass: longhorn-default-storage-class
+  # All three gateways carry this label, so no two run on the same node.
+  podLabels:
+    infisical-gateway-pool: prod
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              infisical-gateway-pool: prod
+          topologyKey: kubernetes.io/hostname

@@ -1,0 +1,13 @@
+# PROD gateway 3 of 3. Shared values are in apps/prod/infisical-gateway/infisical-gateway.yaml.
+enrollmentSecret:
+  secretName: prod-infisical-gateway-3-enrollment-token
+  secretPath: /infisical/gateway/prod-3
+loadBalancer:
+  ip: 10.10.18.14
+infisical-gateway:
+  gateway:
+    name: prod-infisical-gateway-3
+    listenAddress: gw-3.prod.raulstechtips.dev:8443
+    enrollment:
+      token:
+        existingSecretRef: prod-infisical-gateway-3-enrollment-token

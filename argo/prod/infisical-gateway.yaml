@@ -1,0 +1,46 @@
+# Infisical Gateways 1-3 (direct listen) from the wrapper chart in GHCR, one Helm release each.
+# Manual sync; values are in apps/prod/infisical-gateway/: infisical-gateway.yaml (shared) and infisical-gateway-<n>.yaml (per gateway).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: infisical-gateway
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false
+spec:
+  project: platform
+  sources:
+    - repoURL: ghcr.io/raulstechtips/charts
+      chart: infisical-gateway
+      targetRevision: 0.2.0-feature-devsecops-225-3ad332b-e83a757-1
+      helm:
+        releaseName: prod-infisical-gateway-1
+        valueFiles:
+          - $values/apps/prod/infisical-gateway/infisical-gateway.yaml
+          - $values/apps/prod/infisical-gateway/infisical-gateway-1.yaml
+    - repoURL: ghcr.io/raulstechtips/charts
+      chart: infisical-gateway
+      targetRevision: 0.2.0-feature-devsecops-225-3ad332b-e83a757-1
+      helm:
+        releaseName: prod-infisical-gateway-2
+        valueFiles:
+          - $values/apps/prod/infisical-gateway/infisical-gateway.yaml
+          - $values/apps/prod/infisical-gateway/infisical-gateway-2.yaml
+    - repoURL: ghcr.io/raulstechtips/charts
+      chart: infisical-gateway
+      targetRevision: 0.2.0-feature-devsecops-225-3ad332b-e83a757-1
+      helm:
+        releaseName: prod-infisical-gateway-3
+        valueFiles:
+          - $values/apps/prod/infisical-gateway/infisical-gateway.yaml
+          - $values/apps/prod/infisical-gateway/infisical-gateway-3.yaml
+    - repoURL: https://github.com/raulstechtips/cluster-config.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: infisical-gateway
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+  revisionHistoryLimit: 10
