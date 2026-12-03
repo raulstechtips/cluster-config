@@ -12,7 +12,7 @@ spec:
   sources:
     - repoURL: harbor.dev.raulstechtips.dev/raulstechtips/charts
       chart: argocd
-      targetRevision: 0.1.0
+      targetRevision: 0.2.0-main-4519304-5
       helm:
         releaseName: argocd
         valueFiles:
