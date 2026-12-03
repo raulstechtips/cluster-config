@@ -25,8 +25,3 @@ ingressRoute:
 #     # Synced from Infisical (/minio/users/longhorn) by minioSecret above.
 #     credentialSecret: minio-secret
 #     pollInterval: 5m0s
-# First install only: Argo CD runs the pre-upgrade hook before the service
-# account exists. Remove this block after the first successful sync.
-longhorn:
-  preUpgradeChecker:
-    jobEnabled: false
