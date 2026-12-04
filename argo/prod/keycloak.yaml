@@ -14,7 +14,7 @@ spec:
       helm:
         releaseName: keycloak
         valueFiles:
-          - $values/apps/dev/keycloak.yaml
+          - $values/apps/prod/keycloak.yaml
     - repoURL: https://github.com/raulstechtips/cluster-config.git
       targetRevision: main
       ref: values
