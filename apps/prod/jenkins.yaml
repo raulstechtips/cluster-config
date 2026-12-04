@@ -1,0 +1,101 @@
+infisical:
+  authRef:
+    name: infisical-dev-universal-auth
+    namespace: default
+  projectSlug: k3s-ntpo
+  environmentSlug: prod
+  push:
+    hostAPI: https://infisical.prod.raulstechtips.dev/api
+    credentialsRef:
+      name: universal-auth-credentials
+      namespace: infisical
+# Login through Keycloak.
+oidc:
+  enabled: true
+  issuer: https://keycloak.dev.raulstechtips.dev/realms/raulstechtips
+# GitHub App credentials, synced from Infisical.
+github:
+  enabled: true
+# Push the generated admin password to Infisical (/jenkins/admin).
+escapeHatch:
+  pushToInfisical: true
+# UI route is internal (private DNS only). No source allowlist.
+uiRoute:
+  enabled: true
+  host: jenkins.prod.raulstechtips.dev
+  tlsSecretName: prod-raulstechtips-tls
+  middlewares:
+    - name: default-headers
+      namespace: default
+# Webhook route is public and limited to GitHub by the chart allowlist.
+webhookRoute:
+  enabled: true
+  host: jenkins.raulstechtips.dev
+  tlsSecretName: live-raulstechtips-tls
+  middlewares:
+    - name: default-headers
+      namespace: default
+  # One trusted proxy (Cloudflare) in front of Traefik.
+  ipStrategyDepth: 1
+# Helm installs go to the dev cluster with the dev kubeconfig from Infisical.
+# These bindings are only for the updateInfisicalAuth job in this cluster.
+deployNamespaces:
+  - infisical
+  - default
+sharedLibraries:
+  - name: jenkins-shared-library
+    repo: https://github.com/raulstechtips/jenkins-shared-library.git
+additionalSecrets:
+  - name: ghcr-push
+    secretPath: /jenkins/registries/ghcr
+    keys:
+      username: Username
+      password: Password
+    jenkinsCredential:
+      type: usernamePassword
+      description: "GHCR push and cleanup"
+  - name: harbor-push
+    secretPath: /jenkins/registries/harbor
+    keys:
+      username: Username
+      password: Password
+    jenkinsCredential:
+      type: usernamePassword
+      description: "Harbor push and cleanup"
+  - name: jenkins-minio
+    secretPath: /jenkins/minio
+    keys:
+      username: Username
+      password: Password
+    jenkinsCredential:
+      type: usernamePassword
+      description: "MinIO bucket automation (jenkins-admin)"
+  - name: jenkins-infisical
+    secretPath: /jenkins/infisical
+    keys:
+      username: Username
+      password: Password
+    jenkinsCredential:
+      type: usernamePassword
+      description: "Infisical identity for Jenkins jobs"
+organizationFolders:
+  - name: raulstechtips
+    owner: raulstechtips
+jenkins:
+  controller:
+    jenkinsUrl: https://jenkins.prod.raulstechtips.dev
+    # Upstream values cannot follow the wrapper toggles, so the mounted Secrets are listed here.
+    additionalExistingSecrets:
+      - name: jenkins-oidc
+        keyName: clientId
+      - name: jenkins-oidc
+        keyName: clientSecret
+      - name: jenkins-github
+        keyName: appId
+      - name: jenkins-github
+        keyName: privateKey
+      - name: jenkins-github
+        keyName: webhookSecret
+  persistence:
+    storageClass: longhorn-default-storage-class
+    size: 20Gi
