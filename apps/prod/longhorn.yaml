@@ -14,8 +14,8 @@ ingressRoute:
   middlewares:
     - name: default-headers
       namespace: default
-    # - name: oauth-chain
-    #   namespace: default
+    - name: oauth-chain
+      namespace: default
 # backupTargets:
 #   - name: default
 #     # MinIO tenant-s3, bucket `longhorn-backup`.

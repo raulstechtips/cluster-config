@@ -2,9 +2,9 @@ dashboard:
   enabled: true
   host: traefik.prod.raulstechtips.dev
   tlsSecretName: prod-raulstechtips-tls
-  # middlewares:
-    # - name: oauth-chain
-      # namespace: default
+  middlewares:
+    - name: oauth-chain
+      namespace: default
 
 # Cluster routes use the shared middleware objects in default.
 middlewares:
