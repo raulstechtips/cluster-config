@@ -1,3 +1,5 @@
+infisical:
+  credentialsPath: /silo
 silo:
   # Keycloak login for the console. Keycloak runs only in dev; the prod console uses the same client.
   oidc:
