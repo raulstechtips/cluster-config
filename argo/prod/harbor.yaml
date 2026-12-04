@@ -1,0 +1,73 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: harbor
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false
+spec:
+  project: platform
+  sources:
+    - repoURL: ghcr.io/raulstechtips/charts
+      chart: harbor
+      targetRevision: 0.2.0-feature-devsecops-232-e0d98d5-790fd5c-1
+      helm:
+        releaseName: harbor
+        valueFiles:
+          - $values/apps/prod/harbor.yaml
+    - repoURL: https://github.com/raulstechtips/cluster-config.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: harbor
+  revisionHistoryLimit: 10
+  # Preserve generated credentials/signing keys and their unstable checksums.
+  # Configuration checksums remain managed so configuration changes roll pods.
+  ignoreDifferences:
+    - group: ""
+      kind: Secret
+      name: harbor-core
+      jsonPointers:
+        - /data/secret
+        - /data/CSRF_KEY
+        - /data/tls.key
+        - /data/tls.crt
+    - group: ""
+      kind: Secret
+      name: harbor-jobservice
+      jsonPointers:
+        - /data/JOBSERVICE_SECRET
+    - group: ""
+      kind: Secret
+      name: harbor-registry
+      jsonPointers:
+        - /data/REGISTRY_HTTP_SECRET
+    - group: apps
+      kind: Deployment
+      name: harbor-core
+      jsonPointers:
+        - /spec/template/metadata/annotations/checksum~1secret
+        - /spec/template/metadata/annotations/checksum~1secret-jobservice
+    - group: apps
+      kind: Deployment
+      name: harbor-jobservice
+      jsonPointers:
+        - /spec/template/metadata/annotations/checksum~1secret
+        - /spec/template/metadata/annotations/checksum~1secret-core
+    - group: apps
+      kind: Deployment
+      name: harbor-registry
+      jsonPointers:
+        - /spec/template/metadata/annotations/checksum~1secret
+        - /spec/template/metadata/annotations/checksum~1secret-jobservice
+        - /spec/template/metadata/annotations/checksum~1secret-core
+  syncPolicy:
+    # Auto-sync stays off for the cutover: Harbor must not start before copy.sh restores
+    # the database. Uncomment after the cutover.
+    # automated:
+    #   prune: false
+    #   selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true

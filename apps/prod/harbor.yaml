@@ -1,0 +1,35 @@
+infisical:
+  authRef:
+    name: infisical-dev-universal-auth
+    namespace: default
+  projectSlug: k3s-ntpo
+  environmentSlug: prod
+adminSecret:
+  enabled: true
+secretKey:
+  enabled: true
+registrySecret:
+  enabled: true
+s3Secret:
+  enabled: true
+redisSecret:
+  enabled: true
+ingressRoute:
+  enabled: true
+  host: harbor.prod.raulstechtips.dev
+  tlsSecretName: prod-raulstechtips-tls
+  middlewares:
+    - name: strict-referrer
+      namespace: default
+    - name: default-headers
+      namespace: default
+cnpg-cluster:
+  backup:
+    enabled: false
+harbor:
+  externalURL: https://harbor.prod.raulstechtips.dev
+  persistence:
+    imageChartStorage:
+      s3:
+        bucket: harbor-prod
+        regionendpoint: https://s3-api.prod.raulstechtips.dev
