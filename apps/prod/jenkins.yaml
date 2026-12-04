@@ -84,6 +84,10 @@ organizationFolders:
 jenkins:
   controller:
     jenkinsUrl: https://jenkins.prod.raulstechtips.dev
+    # No CPU limit. null removes the upstream 2000m default; the memory limit stays.
+    resources:
+      limits:
+        cpu: null
     # Upstream values cannot follow the wrapper toggles, so the mounted Secrets are listed here.
     additionalExistingSecrets:
       - name: jenkins-oidc
@@ -96,6 +100,12 @@ jenkins:
         keyName: privateKey
       - name: jenkins-github
         keyName: webhookSecret
+  # No CPU limit on jnlp and on agent containers without their own resources (shell, kubectl).
+  # null removes the upstream 512m default; the memory limit stays.
+  agent:
+    resources:
+      limits:
+        cpu: null
   persistence:
     storageClass: longhorn-default-storage-class
     size: 20Gi
