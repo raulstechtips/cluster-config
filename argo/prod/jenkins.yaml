@@ -22,16 +22,18 @@ spec:
     server: https://kubernetes.default.svc
     namespace: jenkins
   revisionHistoryLimit: 10
-  # The escape-hatch password Secret is copied from dev before the first sync.
-  # Argo CD must not reset its data.
+  # The chart sets the escape-hatch password with Helm lookup, which Argo CD cannot run, so each
+  # render makes a new random password. Argo CD must not reset the Secret data.
   ignoreDifferences:
     - kind: Secret
       name: jenkins
       namespace: jenkins
       jsonPointers:
         - /data
-  # No automated sync until the Jenkins home is copied from dev. Prune stays off.
   syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
