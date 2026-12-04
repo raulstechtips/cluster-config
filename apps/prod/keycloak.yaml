@@ -17,3 +17,6 @@ ingressRoute:
     - name: prod
       host: keycloak.prod.raulstechtips.dev
       tlsSecretName: prod-raulstechtips-tls
+cnpg-cluster:
+  backup:
+    enabled: false
