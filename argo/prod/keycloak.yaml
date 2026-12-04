@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: keycloak
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false
+spec:
+  project: platform
+  sources:
+    - repoURL: ghcr.io/raulstechtips/charts
+      chart: keycloak
+      targetRevision: 0.2.0-feature-devsecops-214-6bd817a-cfd2fcc-1
+      helm:
+        releaseName: keycloak
+        valueFiles:
+          - $values/apps/dev/keycloak.yaml
+    - repoURL: https://github.com/raulstechtips/cluster-config.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: keycloak
+  revisionHistoryLimit: 10
+  ignoreDifferences:
+    - group: apps
+      kind: StatefulSet
+      name: keycloak
+      namespace: keycloak
+      jsonPointers:
+        - /spec/template/metadata/annotations
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true

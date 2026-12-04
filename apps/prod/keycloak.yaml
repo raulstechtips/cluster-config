@@ -1,0 +1,19 @@
+infisical:
+  authRef:
+    name: infisical-dev-universal-auth
+    namespace: default
+  projectSlug: k3s-ntpo
+  environmentSlug: prod
+adminSecret:
+  enabled: true
+ingressRoute:
+  enabled: true
+  middlewares:
+    - name: strict-referrer
+      namespace: default
+    - name: default-headers
+      namespace: default
+  hosts:
+    - name: prod
+      host: keycloak.prod.raulstechtips.dev
+      tlsSecretName: prod-raulstechtips-tls
