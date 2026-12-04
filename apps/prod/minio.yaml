@@ -1,0 +1,21 @@
+silo:
+  # Keycloak login for the console. Keycloak runs only in dev; the prod console uses the same client.
+  oidc:
+    enabled: true
+    configUrl: https://keycloak.dev.raulstechtips.dev/realms/raulstechtips/.well-known/openid-configuration
+  environment:
+    # The first API host and the console host.
+    MINIO_SERVER_URL: https://s3-api.prod.raulstechtips.dev
+    MINIO_BROWSER_REDIRECT_URL: https://s3.prod.raulstechtips.dev
+ingressRoute:
+  enabled: true
+  middlewares:
+    - name: default-headers
+      namespace: default
+  tlsSecretName: prod-raulstechtips-tls
+  console:
+    host: s3.prod.raulstechtips.dev
+  api:
+    hosts:
+      - name: prod
+        host: s3-api.prod.raulstechtips.dev
