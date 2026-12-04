@@ -5,7 +5,7 @@ infisical:
     name: infisical-dev-universal-auth
     namespace: default
   projectSlug: k3s-ntpo
-  environmentSlug: prod
+  environmentSlug: dev
 clientSecret:
   enabled: true
 configSecret:
