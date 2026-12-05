@@ -26,6 +26,12 @@ ingressRoute:
 cnpg-cluster:
   backup:
     enabled: false
+  resources:
+    requests:
+      memory: 512Mi
+    limits:
+      cpu: "4"
+      memory: 2Gi
 harbor:
   externalURL: https://harbor.prod.raulstechtips.dev
   persistence:
