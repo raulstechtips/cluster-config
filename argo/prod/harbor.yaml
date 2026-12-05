@@ -63,11 +63,9 @@ spec:
         - /spec/template/metadata/annotations/checksum~1secret-jobservice
         - /spec/template/metadata/annotations/checksum~1secret-core
   syncPolicy:
-    # Auto-sync stays off for the cutover: Harbor must not start before copy.sh restores
-    # the database. Uncomment after the cutover.
-    # automated:
-    #   prune: false
-    #   selfHeal: true
+    automated:
+      prune: false
+      selfHeal: true
     syncOptions:
       - CreateNamespace=true
       - RespectIgnoreDifferences=true
