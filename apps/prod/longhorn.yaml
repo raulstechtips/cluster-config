@@ -7,7 +7,7 @@ infisical:
 minioSecret:
   enabled: true
   endpoint: https://s3.us-east-005.backblazeb2.com
-  secretPath: minio/users/raulstechtips-longhorn-backups/rw
+  secretPath: /minio/users/raulstechtips-longhorn-backups/rw
 ingressRoute:
   enabled: true
   host: longhorn.prod.raulstechtips.dev
