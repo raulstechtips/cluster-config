@@ -25,7 +25,8 @@ ingressRoute:
       namespace: default
 cnpg-cluster:
   backup:
-    enabled: false
+    enabled: true
+    schedule: "0 20 0 * * *"
   resources:
     requests:
       memory: 512Mi

@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: harbor
-      targetRevision: 0.2.0-feature-devsecops-232-0b8e911-790fd5c-2
+      targetRevision: 0.2.0-feature-devsecops-233-3b2fcb9-bece896-1
       helm:
         releaseName: harbor
         valueFiles:
