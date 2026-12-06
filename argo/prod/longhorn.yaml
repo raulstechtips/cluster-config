@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: longhorn
-      targetRevision: 0.1.0-feature-devsecops-225-aeb0326-b09e69e-4
+      targetRevision: 0.1.0-main-9f81a3e-4
       helm:
         releaseName: longhorn
         valueFiles:

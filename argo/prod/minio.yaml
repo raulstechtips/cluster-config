@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: minio
-      targetRevision: 0.2.0-feature-devsecops-229-a86dfdf-609287f-2
+      targetRevision: 0.2.0-main-821ee97-5
       helm:
         releaseName: minio
         valueFiles:
