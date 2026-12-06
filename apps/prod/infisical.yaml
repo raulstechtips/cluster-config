@@ -25,22 +25,8 @@ cnpg-cluster:
   walStorage:
     storageClass: longhorn-storage-class-cnpg
   backup:
-    enabled: false
-    # volumeSnapshotClass: longhorn-volume-snapshot-class
-    # # CNPG cron format, 6 fields with seconds.
-    # schedule: "0 0 0 * * *"
-    # # Backups older than this are deleted, except the newest completed one.
-    # retention: 14d
-    # retentionJob:
-    #   schedule: "0 1 * * *"
-    #   image: alpine/k8s:1.30.14
-    #   resources:
-    #     requests:
-    #       cpu: 10m
-    #       memory: 32Mi
-    #     limits:
-    #       memory: 128Mi
-# Values for the upstream chart (used as-is, no alias).
+    enabled: true
+    schedule: "0 40 0 * * *"
 infisical-standalone:
   infisical:
     replicaCount: 2
