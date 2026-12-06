@@ -1,5 +1,8 @@
 # Dev values for the keycloak wrapper chart (harbor.dev.raulstechtips.dev/raulstechtips/charts/keycloak).
 # No secret values here. Database and CA wiring are chart defaults.
+global:
+  # Dev: no NetworkPolicies in the wrapper or its cnpg-cluster dependency.
+  activeProfile: dev
 # Infisical connection for the admin password sync (shared auth from DEVSECOPS-153).
 infisical:
   authRef:
