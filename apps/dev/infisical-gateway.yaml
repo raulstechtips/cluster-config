@@ -1,5 +1,8 @@
 # Environment values for the infisical-gateway wrapper chart.
 # No secret values here.
+global:
+  # Dev: no NetworkPolicy.
+  activeProfile: dev
 infisical:
   authRef:
     name: infisical-dev-universal-auth
