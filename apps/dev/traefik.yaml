@@ -1,5 +1,10 @@
 # Dev values for the Traefik wrapper chart (ghcr.io/raulstechtips/charts/traefik).
 # No secret values here. The load-balancer, route, endpoint, and VPN addresses come from live resources.
+
+# No NetworkPolicy on dev.
+global:
+  activeProfile: dev
+
 dashboard:
   enabled: true
   host: traefik.dev.raulstechtips.dev

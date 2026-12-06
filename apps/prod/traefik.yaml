@@ -1,3 +1,8 @@
+# NetworkPolicy (prod profile): API server egress, master subnet only.
+global:
+  apiServerCidrs:
+    - 10.10.16.0/24
+
 dashboard:
   enabled: true
   host: traefik.prod.raulstechtips.dev
