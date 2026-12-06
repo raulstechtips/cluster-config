@@ -25,3 +25,19 @@ backupTargets:
     backupTargetURL: s3://raulstechtips-longhorn-backups-prod@us-east-1/
     credentialSecret: minio-secret
     pollInterval: 5m0s
+# Upstream Longhorn NetworkPolicies (DEVSECOPS-235). Update these lists if a node is rebuilt
+# with a new pod CIDR.
+longhorn:
+  networkPolicies:
+    # Webhook (9501, 9502): k3s sends API server calls to pods from the flannel address
+    # (x.x.x.0) of each master pod CIDR, not from the master node IP.
+    kubeAPIServerSourceCIDRs:
+      - 10.42.0.0/32  # prod-k3s-master-1
+      - 10.42.1.0/32  # prod-k3s-master-2
+      - 10.42.2.0/32  # prod-k3s-master-3
+    # iSCSI (3260) to the instance-manager: the initiator is the node itself, so the source is
+    # the bridge gateway (x.x.x.1) of each worker pod CIDR.
+    v1DataEngineInitiatorSourceCIDRs:
+      - 10.42.5.1/32  # prod-k3s-worker-1
+      - 10.42.4.1/32  # prod-k3s-worker-2
+      - 10.42.3.1/32  # prod-k3s-worker-3
