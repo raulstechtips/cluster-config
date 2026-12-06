@@ -28,6 +28,12 @@ spec:
       jsonPointers:
         - /spec/preserveUnknownFields
   syncPolicy:
+    # Pod security: Longhorn needs host access (privileged, hostPath). Record the exception.
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: privileged
+        pod-security.kubernetes.io/warn: privileged
+        pod-security.kubernetes.io/audit: privileged
     automated:
       prune: false
       selfHeal: true

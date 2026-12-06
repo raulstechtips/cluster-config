@@ -25,8 +25,15 @@ spec:
   revisionHistoryLimit: 10
   # Auto-sync with selfHeal. Prune stays off: a removed object is shown, not deleted.
   syncPolicy:
+    # Pod security: report pods that break the restricted level. Enforce comes after the chart hardening.
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/warn: restricted
+        pod-security.kubernetes.io/audit: restricted
     automated:
       prune: false
       selfHeal: true
     syncOptions:
+      # Needed for managedNamespaceMetadata. The namespace already exists.
+      - CreateNamespace=true
       - ServerSideApply=true
