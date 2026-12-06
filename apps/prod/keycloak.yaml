@@ -19,4 +19,5 @@ ingressRoute:
       tlsSecretName: prod-raulstechtips-tls
 cnpg-cluster:
   backup:
-    enabled: false
+    enabled: true
+    schedule: "0 0 0 * * *"
