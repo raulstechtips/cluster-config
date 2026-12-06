@@ -1,5 +1,8 @@
 # Dev values for the infisical wrapper chart (ghcr.io/raulstechtips/charts/infisical).
 # No secret values here: the root keys live in Secret infisical-bootstrap (created by hand from NordPass).
+global:
+  # Dev: no NetworkPolicies in the wrapper or its cnpg-cluster dependency.
+  activeProfile: dev
 # Infisical connection for the optional SMTP secret sync (shared auth from DEVSECOPS-153).
 infisical:
   authRef:
@@ -67,6 +70,9 @@ infisical-standalone:
           items:
             - key: ca.crt
               path: ca.crt
+      # Writable /tmp for the read-only root filesystem (wrapper default).
+      - name: tmp
+        emptyDir: {}
     extraVolumeMounts:
       - name: postgres-ca-cert
         mountPath: /etc/custom-certs
@@ -74,6 +80,8 @@ infisical-standalone:
       - name: redis-ca
         mountPath: /etc/redis-ca
         readOnly: true
+      - name: tmp
+        mountPath: /tmp
     # Lists replace wholesale, so this is the full env list for the pod.
     extraEnv:
       - name: SITE_URL
