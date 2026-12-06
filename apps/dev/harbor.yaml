@@ -1,5 +1,8 @@
 # Environment values for the Harbor wrapper chart.
 # No secret values here.
+global:
+  # Dev: no NetworkPolicies in the wrapper or its cnpg-cluster dependency.
+  activeProfile: dev
 infisical:
   authRef:
     name: infisical-dev-universal-auth
