@@ -1,3 +1,7 @@
+global:
+  # Control-plane subnet: API server nodes and the kube-vip VIP. Used by the NetworkPolicies.
+  apiServerCidrs:
+    - 10.10.16.0/24
 # Infisical connection for externalRegistrySecrets.
 infisical:
   authRef:
