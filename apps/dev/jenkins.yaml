@@ -1,5 +1,8 @@
-# Dev overrides for the jenkins wrapper chart (harbor.dev.raulstechtips.dev/raulstechtips/charts/jenkins).
+# Dev overrides for the jenkins wrapper chart (harbor.prod.raulstechtips.dev/raulstechtips/charts/jenkins).
 # No secret values here: secrets are pulled from Infisical by the chart.
+global:
+  # Dev: no NetworkPolicies.
+  activeProfile: dev
 # Infisical connection (shared auth from DEVSECOPS-153).
 infisical:
   authRef:
@@ -90,7 +93,7 @@ jenkins:
     jenkinsUrl: https://jenkins.dev.raulstechtips.dev
     # Pull the controller from Harbor; the chart supplies the repository and the <version>@<digest> tag.
     image:
-      registry: harbor.dev.raulstechtips.dev
+      registry: harbor.prod.raulstechtips.dev
     # Upstream values cannot follow the wrapper toggles, so the mounted Secrets are listed here.
     additionalExistingSecrets:
       - name: jenkins-oidc

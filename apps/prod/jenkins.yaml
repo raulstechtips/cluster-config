@@ -1,3 +1,16 @@
+global:
+  # Control-plane subnet: API server nodes and the kube-vip VIP. Used by the NetworkPolicies.
+  apiServerCidrs:
+    - 10.10.16.0/24
+# Agents run Helm installs on the dev cluster (dev kubeconfig from Infisical): allow its API servers.
+networkPolicy:
+  agentExtraEgress:
+    - to:
+        - ipBlock:
+            cidr: 10.29.30.0/24
+      ports:
+        - port: 6443
+          protocol: TCP
 infisical:
   authRef:
     name: infisical-dev-universal-auth
