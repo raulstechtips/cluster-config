@@ -1,3 +1,6 @@
+global:
+  # Dev: no NetworkPolicies.
+  activeProfile: dev
 # Infisical connection for externalRegistrySecrets.
 infisical:
   authRef:
