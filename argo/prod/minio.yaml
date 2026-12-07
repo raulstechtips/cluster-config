@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: minio
-      targetRevision: 0.2.0-feature-devsecops-229-a86dfdf-609287f-2
+      targetRevision: 0.2.0-main-821ee97-5
       helm:
         releaseName: minio
         valueFiles:
@@ -23,6 +23,11 @@ spec:
     namespace: minio
   revisionHistoryLimit: 10
   syncPolicy:
+    # Pod security: report pods that break the restricted level. Enforce comes after the chart hardening.
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/warn: restricted
+        pod-security.kubernetes.io/audit: restricted
     automated:
       prune: false
       selfHeal: true

@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: oauth2-proxy
-      targetRevision: 0.1.0
+      targetRevision: 0.2.0-main-298cab8-6
       helm:
         releaseName: oauth2-proxy
         valueFiles:
@@ -22,6 +22,11 @@ spec:
     server: https://kubernetes.default.svc
     namespace: oauth2-proxy
   syncPolicy:
+    # Pod security: report pods that break the restricted level. Enforce comes after the chart hardening.
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/warn: restricted
+        pod-security.kubernetes.io/audit: restricted
     automated:
       prune: false
       selfHeal: true

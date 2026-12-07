@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: keycloak
-      targetRevision: 0.2.0-feature-devsecops-233-ba86145-84188df-1
+      targetRevision: 0.2.0-main-e46489e-10
       helm:
         releaseName: keycloak
         valueFiles:
@@ -30,6 +30,11 @@ spec:
       jsonPointers:
         - /spec/template/metadata/annotations
   syncPolicy:
+    # Pod security: report pods that break the restricted level. Enforce comes after the chart hardening.
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/warn: restricted
+        pod-security.kubernetes.io/audit: restricted
     automated:
       prune: false
       selfHeal: true

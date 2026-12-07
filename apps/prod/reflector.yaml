@@ -1,2 +1,8 @@
 # Environment values for the upstream emberstack/reflector chart.
 fullnameOverride: reflector
+# Pod Security restricted: the upstream values plus seccomp and no privilege escalation.
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false

@@ -1,3 +1,7 @@
+global:
+  # Control-plane subnet: API server nodes and the kube-vip VIP. Used by the NetworkPolicies.
+  apiServerCidrs:
+    - 10.10.16.0/24
 infisical:
   authRef:
     name: infisical-dev-universal-auth
@@ -74,6 +78,9 @@ infisical-standalone:
           items:
             - key: ca.crt
               path: ca.crt
+      # Writable /tmp for the read-only root filesystem (wrapper default).
+      - name: tmp
+        emptyDir: {}
     extraVolumeMounts:
       - name: postgres-ca-cert
         mountPath: /etc/custom-certs
@@ -81,6 +88,8 @@ infisical-standalone:
       - name: redis-ca
         mountPath: /etc/redis-ca
         readOnly: true
+      - name: tmp
+        mountPath: /tmp
     # Lists replace wholesale, so this is the full env list for the pod.
     extraEnv:
       - name: SITE_URL

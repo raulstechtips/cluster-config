@@ -1,3 +1,6 @@
+global:
+  # Dev: no NetworkPolicies.
+  activeProfile: dev
 # Infisical connection for externalRegistrySecrets.
 infisical:
   authRef:
@@ -6,7 +9,7 @@ infisical:
   projectSlug: k3s-ntpo
 # Argo CD repository credentials, synced from Infisical.
 # One entry per repo URL. ghcr.io/raulstechtips/charts covers the charts published to GHCR;
-# harbor.dev.raulstechtips.dev/raulstechtips/charts covers the charts published to Harbor.
+# harbor.prod.raulstechtips.dev/raulstechtips/charts covers the charts published to Harbor.
 externalRegistrySecrets:
   - name: ghcr-raulstechtips-charts-auth
     type: helm
@@ -19,7 +22,7 @@ externalRegistrySecrets:
   - name: harbor-raulstechtips-charts-auth
     type: helm
     enableOCI: true
-    url: harbor.dev.raulstechtips.dev/raulstechtips/charts
+    url: harbor.prod.raulstechtips.dev/raulstechtips/charts
     environmentSlug: prod
     secretPath: /registries/harbor
     usernameKey: HARBOR_USERNAME

@@ -12,7 +12,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: infisical-gateway
-      targetRevision: 0.2.0-feature-devsecops-225-3ad332b-e83a757-1
+      targetRevision: 0.2.0-main-c7d4986-5
       helm:
         releaseName: prod-infisical-gateway-1
         valueFiles:
@@ -20,7 +20,7 @@ spec:
           - $values/apps/prod/infisical-gateway/infisical-gateway-1.yaml
     - repoURL: ghcr.io/raulstechtips/charts
       chart: infisical-gateway
-      targetRevision: 0.2.0-feature-devsecops-225-3ad332b-e83a757-1
+      targetRevision: 0.2.0-main-c7d4986-5
       helm:
         releaseName: prod-infisical-gateway-2
         valueFiles:
@@ -28,7 +28,7 @@ spec:
           - $values/apps/prod/infisical-gateway/infisical-gateway-2.yaml
     - repoURL: ghcr.io/raulstechtips/charts
       chart: infisical-gateway
-      targetRevision: 0.2.0-feature-devsecops-225-3ad332b-e83a757-1
+      targetRevision: 0.2.0-main-c7d4986-5
       helm:
         releaseName: prod-infisical-gateway-3
         valueFiles:
@@ -41,6 +41,11 @@ spec:
     server: https://kubernetes.default.svc
     namespace: infisical-gateway
   syncPolicy:
+    # Pod security: report pods that break the restricted level. Enforce comes after the chart hardening.
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/warn: restricted
+        pod-security.kubernetes.io/audit: restricted
     automated:
       prune: false
       selfHeal: true
