@@ -11,7 +11,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: secobserve
-      targetRevision: 0.1.0-feature-devsecops-218-8320c04-41ecef8-3
+      targetRevision: 0.1.0-feature-devsecops-218-bedb9a9-41ecef8-4
       helm:
         releaseName: secobserve
         valueFiles:
