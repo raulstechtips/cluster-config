@@ -1,0 +1,51 @@
+---
+networkPolicy:
+  oidc:
+    enabled: true
+ingressRoute:
+  enabled: true
+  host: sec.prod.raulstechtips.dev
+  tlsSecretName: prod-raulstechtips-tls
+secobserve:
+  frontend:
+    env:
+      - name: API_BASE_URL
+        value: https://sec.prod.raulstechtips.dev/api
+      - name: OIDC_ENABLE
+        value: "true"
+      - name: OIDC_AUTHORITY
+        value: https://keycloak.prod.raulstechtips.dev/realms/raulstechtips
+      - name: OIDC_CLIENT_ID
+        value: secobserve
+      - name: OIDC_REDIRECT_URI
+        value: https://sec.prod.raulstechtips.dev
+      - name: OIDC_POST_LOGOUT_REDIRECT_URI
+        value: https://sec.prod.raulstechtips.dev
+  backend:
+    env:
+      - name: ADMIN_USER
+        value: admin
+      - name: ADMIN_EMAIL
+        value: support@raulstechtips.com
+      - name: ALLOWED_HOSTS
+        value: sec.prod.raulstechtips.dev
+      - name: CORS_ALLOWED_ORIGINS
+        value: https://sec.prod.raulstechtips.dev
+      - name: PGSSLMODE
+        value: require
+      - name: OIDC_AUTHORITY
+        value: https://keycloak.prod.raulstechtips.dev/realms/raulstechtips
+      - name: OIDC_CLIENT_ID
+        value: secobserve
+      - name: OIDC_USERNAME
+        value: preferred_username
+      - name: OIDC_FIRST_NAME
+        value: given_name
+      - name: OIDC_LAST_NAME
+        value: family_name
+      - name: OIDC_EMAIL
+        value: email
+      - name: OIDC_GROUPS
+        value: groups
+      - name: OIDC_LOGIN_ALLOWED_GROUPS
+        value: raulstechtips-system-admins
