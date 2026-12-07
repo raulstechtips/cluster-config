@@ -91,6 +91,13 @@ additionalSecrets:
     jenkinsCredential:
       type: usernamePassword
       description: "Infisical identity for Jenkins jobs"
+  - name: jenkins-secobserve
+    secretPath: /jenkins/secobserve
+    keys:
+      text: API_TOKEN
+    jenkinsCredential:
+      type: secretText
+      description: "SecObserve API token for pipeline scans"
 organizationFolders:
   - name: raulstechtips
     owner: raulstechtips
