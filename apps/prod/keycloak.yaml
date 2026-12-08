@@ -22,6 +22,7 @@ ingressRoute:
       host: keycloak.prod.raulstechtips.dev
       tlsSecretName: prod-raulstechtips-tls
 cnpg-cluster:
+  image: ghcr.io/cloudnative-pg/postgresql:17.4
   backup:
     enabled: true
     schedule: "0 0 0 * * *"

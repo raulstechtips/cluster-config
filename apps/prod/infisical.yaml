@@ -18,6 +18,7 @@ ingressRoute:
     - name: default-headers
       namespace: default
 cnpg-cluster:
+  image: ghcr.io/cloudnative-pg/postgresql:17.4
   resources:
     limits:
       cpu: "5"
