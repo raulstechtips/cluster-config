@@ -28,6 +28,7 @@ ingressRoute:
     - name: default-headers
       namespace: default
 cnpg-cluster:
+  image: ghcr.io/cloudnative-pg/postgresql:17.4
   backup:
     enabled: true
     schedule: "0 20 0 * * *"
