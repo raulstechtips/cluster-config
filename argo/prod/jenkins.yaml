@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: jenkins
-      targetRevision: 0.2.0-main-b1d5114-13
+      targetRevision: 0.2.0-feature-238-75afe-1
       helm:
         releaseName: jenkins
         valueFiles:
