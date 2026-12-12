@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: harbor
-      targetRevision: 0.2.0-main-0ee3eaf-7
+      targetRevision: 1.0.0
       helm:
         releaseName: harbor
         valueFiles:
