@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: oauth2-proxy
-      targetRevision: 0.2.0-main-298cab8-6
+      targetRevision: 1.0.0
       helm:
         releaseName: oauth2-proxy
         valueFiles:
