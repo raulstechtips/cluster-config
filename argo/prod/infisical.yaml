@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: infisical
-      targetRevision: 0.2.0-main-976d936-7
+      targetRevision: 1.0.0
       helm:
         releaseName: infisical
         valueFiles:
