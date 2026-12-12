@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: global-certs
-      targetRevision: 0.1.0
+      targetRevision: 1.0.0
       helm:
         releaseName: global-certs
         valueFiles:
