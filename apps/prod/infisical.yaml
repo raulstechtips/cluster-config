@@ -38,7 +38,7 @@ infisical-standalone:
     image:
       # Private build carrying the enterprise options.
       repository: ghcr.io/raulstechtips/secrets-manager
-      tag: v0.167.19-release-dc31b-1
+      tag: v0.167.20-release-94b80-1
     kubeSecretRef: infisical-bootstrap
     affinity:
       podAntiAffinity:
