@@ -12,7 +12,7 @@ secobserve:
   architecture: ha
   frontend:
     image:
-      tag: v1.70.0
+      tag: 1.70.0
     env:
       - name: API_BASE_URL
         value: https://sec.prod.raulstechtips.dev/api
@@ -28,7 +28,7 @@ secobserve:
         value: https://sec.prod.raulstechtips.dev
   backend:
     image:
-      tag: v1.70.0
+      tag: 1.70.0
     env:
       - name: ADMIN_USER
         value: admin
