@@ -11,6 +11,8 @@ ingressRoute:
 secobserve:
   architecture: ha
   frontend:
+    image:
+      tag: v1.70.0
     env:
       - name: API_BASE_URL
         value: https://sec.prod.raulstechtips.dev/api
