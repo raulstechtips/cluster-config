@@ -25,6 +25,8 @@ secobserve:
       - name: OIDC_POST_LOGOUT_REDIRECT_URI
         value: https://sec.prod.raulstechtips.dev
   backend:
+    image:
+      tag: v1.70.0
     env:
       - name: ADMIN_USER
         value: admin
