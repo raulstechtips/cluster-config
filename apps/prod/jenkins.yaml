@@ -98,6 +98,13 @@ additionalSecrets:
     jenkinsCredential:
       type: secretText
       description: "SecObserve API token for pipeline scans"
+  - name: jenkins-sonarqube
+    secretPath: /jenkins/sonarqube
+    keys:
+      text: SONAR_TOKEN
+    jenkinsCredential:
+      type: secretText
+      description: "SonarQube analysis token for pipeline scans"
 organizationFolders:
   - name: raulstechtips
     owner: raulstechtips
