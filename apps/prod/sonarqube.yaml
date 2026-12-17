@@ -1,4 +1,9 @@
 ---
+ingressRoute:
+  enabled: true
+  host: sonar.prod.raulstechtips.dev
+  tlsSecretName: prod-raulstechtips-tl
+
 sonarqube:
   persistence:
     storageClass: longhorn-default-storage-class
