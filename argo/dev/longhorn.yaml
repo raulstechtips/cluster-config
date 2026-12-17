@@ -13,7 +13,7 @@ spec:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: longhorn
       # Set to the first CI build (1.0.1-main-<sha>-<run>) after the chart repo is merged.
-      targetRevision: 1.1.0-main-d008a-8
+      targetRevision: 1.1.0-main-a1004-9
       helm:
         releaseName: longhorn
         valueFiles:
