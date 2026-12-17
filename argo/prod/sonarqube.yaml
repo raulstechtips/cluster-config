@@ -1,0 +1,43 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sonarqube
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false
+spec:
+  project: platform
+  sources:
+    - repoURL: ghcr.io/raulstechtips/charts
+      chart: sonarqube
+      targetRevision: 0.1.0-feature-250-955ae-5
+      helm:
+        releaseName: sonarqube
+        valueFiles:
+          - $values/apps/prod/sonarqube.yaml
+    - repoURL: https://github.com/raulstechtips/cluster-config.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sonarqube
+  revisionHistoryLimit: 10
+  ignoreDifferences:
+    - group: ""
+      kind: Secret
+      name: sonarqube-monitoring-passcode
+      namespace: sonarqube
+      jsonPointers:
+        - /data/SONAR_WEB_SYSTEMPASSCODE
+  syncPolicy:
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/warn: restricted
+        pod-security.kubernetes.io/audit: restricted
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true

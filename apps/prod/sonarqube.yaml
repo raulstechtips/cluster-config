@@ -1,0 +1,14 @@
+---
+sonarqube:
+  persistence:
+    storageClass: longhorn-default-storage-class
+    size: 30Gi
+
+cnpg-cluster:
+  backup:
+    enabled: false
+  storage:
+    size: 10Gi
+  walStorage:
+    enabled: true
+    size: 2Gi
