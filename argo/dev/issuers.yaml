@@ -13,7 +13,7 @@ spec:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: issuers
       # Set to the first CI build (1.0.1-main-<sha>-<run>) after the chart repo is merged.
-      targetRevision: 1.1.0-main-b125e-7
+      targetRevision: 1.1.0-main-6d0ca-8
       helm:
         releaseName: issuers
         valueFiles:
