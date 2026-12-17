@@ -11,7 +11,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: sonarqube
-      targetRevision: 0.1.0-feature-250-955ae-5
+      targetRevision: 0.1.0-feature-250-804e6-6
       helm:
         releaseName: sonarqube
         valueFiles:
