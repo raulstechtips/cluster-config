@@ -13,7 +13,7 @@ spec:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: global-certs
       # Set to the first CI build (1.0.1-main-<sha>-<run>) after the chart repo is merged.
-      targetRevision: 1.1.0-main-f8cc3-7
+      targetRevision: 1.1.0-main-a062d-8
       helm:
         releaseName: global-certs
         valueFiles:
