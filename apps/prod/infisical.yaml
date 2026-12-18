@@ -4,7 +4,7 @@ global:
     - 10.10.16.0/24
 infisical:
   authRef:
-    name: infisical-dev-universal-auth
+    name: infisical-prod-universal-auth
     namespace: default
   projectSlug: k3s-ntpo
   environmentSlug: prod

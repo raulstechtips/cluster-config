@@ -5,7 +5,7 @@ global:
 # Infisical connection for externalRegistrySecrets.
 infisical:
   authRef:
-    name: infisical-dev-universal-auth
+    name: infisical-prod-universal-auth
     namespace: default
   projectSlug: k3s-ntpo
 

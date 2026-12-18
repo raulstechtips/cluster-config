@@ -2,7 +2,7 @@
 # Environment-specific settings only. No secret values here.
 infisical:
   authRef:
-    name: infisical-dev-universal-auth
+    name: infisical-prod-universal-auth
     namespace: default
   projectSlug: k3s-ntpo
   environmentSlug: prod
