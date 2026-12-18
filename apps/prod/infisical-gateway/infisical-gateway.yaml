@@ -7,11 +7,12 @@ networkPolicy:
   # PAM CLI: only the operator Mac (VPN address) may connect to the listen port.
   clientCidrs:
     - 100.66.47.66/32
-  # PAM resources: SSH to the PROD VMs.
   extraEgress:
     - to:
         - ipBlock:
             cidr: 10.10.16.0/20
+        - ipBlock:
+            cidr: 10.29.30.0/24
       ports:
         - port: 22
           protocol: TCP
