@@ -1,0 +1,18 @@
+# Kubernetes runners from the gha-runners wrapper chart.
+# Environment-specific settings only. No secret values here.
+infisical:
+  authRef:
+    name: infisical-dev-universal-auth
+    namespace: default
+  projectSlug: k3s-ntpo
+  environmentSlug: prod
+githubAppSecret:
+  enabled: true
+limitRange:
+  enabled: true
+gha-runner-scale-set:
+  # Up to 3 parallel runners. Anti-affinity keeps one runner per node.
+  maxRunners: 3
+  # Only this release uses Docker in Docker.
+  containerMode:
+    type: dind
