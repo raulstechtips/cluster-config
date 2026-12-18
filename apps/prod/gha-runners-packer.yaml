@@ -2,7 +2,7 @@
 # The other application owns the shared GitHub App Secret and LimitRange.
 packerService:
   enabled: true
-  loadBalancerIP: 10.29.18.11
+  loadBalancerIP: 10.10.18.11
   port: 8802
   targetPort: 8802
 gha-runner-scale-set:
