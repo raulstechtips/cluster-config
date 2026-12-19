@@ -1,3 +1,4 @@
+activeProfile: dev
 infisical:
   authRef:
     name: infisical-dev-universal-auth
@@ -15,3 +16,6 @@ ingressRoute:
       namespace: default
     - name: oauth-chain
       namespace: default
+longhorn:
+  preUpgradeChecker:
+    jobEnabled: false
