@@ -1,5 +1,6 @@
 # Environment values for the oauth2-proxy wrapper chart.
 # No secret values here.
+activeProfile: dev
 infisical:
   authRef:
     name: infisical-dev-universal-auth
