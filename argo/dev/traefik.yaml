@@ -13,7 +13,6 @@ spec:
       targetRevision: 0.2.0-main-993d5ca-11
       helm:
         releaseName: traefik
-        skipCrds: true
         valueFiles:
           - $values/apps/dev/traefik.yaml
     - repoURL: https://github.com/raulstechtips/cluster-config.git
