@@ -27,7 +27,7 @@ externalRegistrySecrets:
     secretPath: /registries/harbor
     usernameKey: HARBOR_USERNAME
     passwordKey: HARBOR_PASSWORD
-ingressRoute:
-  enabled: true
-  host: argocd.dev.raulstechtips.dev
-  tlsSecretName: dev-raulstechtips-tls
+# ingressRoute:
+#   enabled: true
+#   host: argocd.dev.raulstechtips.dev
+#   tlsSecretName: dev-raulstechtips-tls
