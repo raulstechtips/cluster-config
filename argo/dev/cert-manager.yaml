@@ -1,5 +1,3 @@
-# cert-manager from the upstream Jetstack chart (no wrapper chart).
-# Manual sync keeps adoption deliberate; values come from apps/dev/cert-manager.yaml.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -24,3 +22,9 @@ spec:
     server: https://kubernetes.default.svc
     namespace: cert-manager
   revisionHistoryLimit: 10
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

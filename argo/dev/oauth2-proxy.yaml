@@ -1,5 +1,3 @@
-# OAuth2 Proxy from the GHCR wrapper chart.
-# Manual sync keeps adoption deliberate; values come from apps/dev/oauth2-proxy.yaml.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -12,7 +10,6 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: oauth2-proxy
-      # Set to the first CI build (1.0.1-main-<sha>-<run>) after the chart repo is merged.
       targetRevision: 1.1.0-main-64fac-10
       helm:
         releaseName: oauth2-proxy
@@ -25,3 +22,9 @@ spec:
     server: https://kubernetes.default.svc
     namespace: oauth2-proxy
   revisionHistoryLimit: 10
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

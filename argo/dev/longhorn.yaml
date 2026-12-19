@@ -1,5 +1,3 @@
-# Longhorn from the wrapper chart in GHCR, including its existing CRDs.
-# Manual sync keeps adoption deliberate; values come from apps/dev/longhorn.yaml.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -12,7 +10,6 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: longhorn
-      # Set to the first CI build (1.0.1-main-<sha>-<run>) after the chart repo is merged.
       targetRevision: 1.1.0-main-a1004-9
       helm:
         releaseName: longhorn
@@ -31,5 +28,9 @@ spec:
       jsonPointers:
         - /spec/preserveUnknownFields
   syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
     syncOptions:
+      - CreateNamespace=true
       - RespectIgnoreDifferences=true

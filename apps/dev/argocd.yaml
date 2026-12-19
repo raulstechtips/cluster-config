@@ -15,7 +15,7 @@ externalRegistrySecrets:
     type: helm
     enableOCI: true
     url: ghcr.io/raulstechtips/charts
-    environmentSlug: prod
+    environmentSlug: dev
     secretPath: /registries/ghcr
     usernameKey: GHCR_USERNAME
     passwordKey: GHCR_TOKEN
@@ -23,7 +23,7 @@ externalRegistrySecrets:
     type: helm
     enableOCI: true
     url: harbor.prod.raulstechtips.dev/raulstechtips/charts
-    environmentSlug: prod
+    environmentSlug: dev
     secretPath: /registries/harbor
     usernameKey: HARBOR_USERNAME
     passwordKey: HARBOR_PASSWORD

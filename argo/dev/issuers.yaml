@@ -1,5 +1,3 @@
-# Certificate issuers from the issuers wrapper chart in GHCR.
-# Manual sync keeps adoption deliberate; values come from apps/dev/issuers.yaml.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -12,7 +10,6 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: issuers
-      # Set to the first CI build (1.0.1-main-<sha>-<run>) after the chart repo is merged.
       targetRevision: 1.1.0-main-6d0ca-8
       helm:
         releaseName: issuers
@@ -25,3 +22,8 @@ spec:
     server: https://kubernetes.default.svc
     namespace: cert-manager
   revisionHistoryLimit: 10
+  automated:
+    prune: false
+    selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
