@@ -1,0 +1,24 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: coder-ingress-live
+  namespace: coder
+  annotations:
+    kubernetes.io/ingress.class: traefik-external
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`coder.raulstechtips.dev`)
+      kind: Rule
+      middlewares:
+        - name: strict-referrer
+          namespace: default
+        - name: default-headers
+          namespace: default
+      services:
+        - name: coder
+          port: 443
+  tls:
+    secretName: coder-tls

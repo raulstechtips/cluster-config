@@ -53,9 +53,13 @@ compactor:
   enabled: true
 
   retentionResolutionRaw: 2d
-  retentionResolution5m: 0d
-  retentionResolution1h: 0y
-
+  # retentionResolution5m: 30h
+  # retentionResolution1h: 30h
+  
+  extraFlags:
+    - "--downsampling.disable"
+    - "--delete-delay=10m"
+  
   resources:
     limits:
       cpu: 500m
