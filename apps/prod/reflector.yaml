@@ -1,5 +1,9 @@
 # Environment values for the upstream emberstack/reflector chart.
 fullnameOverride: reflector
+configuration:
+  watcher:
+    # Restart watch sessions every 60s (upstream default 3600s), so a missed new-namespace event is caught fast.
+    timeout: 60
 # Pod Security restricted: the upstream values plus seccomp and no privilege escalation.
 podSecurityContext:
   seccompProfile:
