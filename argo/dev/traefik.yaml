@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: traefik
-      targetRevision: 0.2.0-main-dd2a3-12
+      targetRevision: 1.1.0-main-7a5f5-14
       helm:
         releaseName: traefik
         valueFiles:
