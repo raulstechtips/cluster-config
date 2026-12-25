@@ -1,3 +1,19 @@
+# Environment values for the cluster-certificates wrapper chart.
+# No secret values here.
+acme:
+  enabled: true
+  email: support@raulstechtips.dev
+  dnsZones:
+    - raulstechtips.dev
+    - serenewealth.io
+cloudflareToken:
+  enabled: true
+infisical:
+  authRef:
+    name: infisical-prod-universal-auth
+    namespace: default
+  projectSlug: k3s-ntpo
+  environmentSlug: prod
 internalCA:
   enabled: true
 wildcardCertificates:
