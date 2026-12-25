@@ -1,0 +1,40 @@
+# Environment values for the upstream jetstack/trust-manager chart.
+# No secret values here.
+
+# Only the internal CA is shared, so the public CA package is not needed.
+defaultPackage:
+  enabled: false
+secretTargets:
+  # trust-manager can read all Secrets in the cluster, so that new namespaces get the CA automatically.
+  enabled: true
+  # The only Secret that trust-manager can change.
+  authorizedSecrets:
+    - raulstechtips-internal-ca-key-pair
+extraObjects:
+  # Copies only the CA certificate, not the private key, to all namespaces.
+  # The name is the Secret name that the apps already use.
+  - apiVersion: trust.cert-manager.io/v1alpha1
+    kind: Bundle
+    metadata:
+      name: raulstechtips-internal-ca-key-pair
+    spec:
+      sources:
+        - secret:
+            name: raulstechtips-internal-ca-key-pair
+            # The CA is self-signed, so tls.crt and ca.crt are the same certificate.
+            # trust-manager does not accept the same name and key for the source and the target.
+            key: tls.crt
+      target:
+        secret:
+          key: ca.crt
+          metadata:
+            labels:
+              # CloudNativePG reloads the CA when this Secret changes.
+              cnpg.io/reload: ""
+        namespaceSelector:
+          matchExpressions:
+            # The source Secret with the private key is in cert-manager. Never write to it.
+            - key: kubernetes.io/metadata.name
+              operator: NotIn
+              values:
+                - cert-manager
