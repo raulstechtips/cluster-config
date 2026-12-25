@@ -17,6 +17,8 @@ infisical:
   secretPath: /cloudflare
 internalCA:
   enabled: true
+  # Temporary: the apps trust the old CA until all certificates come from the new one.
+  previousCASecretName: raulstechtips-internal-ca-key-pair
 wildcardCertificates:
   - name: live-serenewealth
     secretName: live-serenewealth-tls
