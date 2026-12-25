@@ -18,8 +18,6 @@ infisical:
   recursive: true
 internalCA:
   enabled: true
-  # Temporary: the apps trust the old CA until all certificates come from the new one.
-  previousCASecretName: raulstechtips-internal-ca-key-pair
 wildcardCertificates:
   - name: dev-serenewealth
     secretName: dev-serenewealth-tls
