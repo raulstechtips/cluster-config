@@ -11,7 +11,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: cluster-certificates
-      targetRevision: 0.1.0-feature-251-011e0-1
+      targetRevision: 0.1.0-main-396a0-2
       helm:
         releaseName: cluster-certificates
         valueFiles:
