@@ -1,0 +1,41 @@
+# Environment values for the upstream jetstack/trust-manager chart.
+# No secret values here.
+
+# Only the internal CA is shared, so the public CA package is not needed.
+defaultPackage:
+  enabled: false
+secretTargets:
+  enabled: true
+  # The only Secret that trust-manager can write.
+  authorizedSecrets:
+    - raulstechtips-internal-ca
+app:
+  # Without this list, trust-manager can read all Secrets in the cluster.
+  # To share the CA with a new namespace, add it here and in the Bundle namespaceSelector.
+  targetNamespaces:
+    - serenewealth
+extraObjects:
+  # Copies only ca.crt, not the CA private key, to the Secret raulstechtips-internal-ca.
+  - apiVersion: trust.cert-manager.io/v1alpha1
+    kind: Bundle
+    metadata:
+      name: raulstechtips-internal-ca
+      annotations:
+        # Sync after the CRD and the webhook are ready.
+        argocd.argoproj.io/sync-wave: "1"
+        argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+    spec:
+      sources:
+        - secret:
+            name: raulstechtips-internal-ca-key-pair
+            key: ca.crt
+      target:
+        secret:
+          key: ca.crt
+          metadata:
+            labels:
+              # CloudNativePG reloads the CA when this Secret changes.
+              cnpg.io/reload: ""
+        namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: serenewealth
