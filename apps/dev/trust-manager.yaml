@@ -24,20 +24,6 @@ extraObjects:
             # The CA is self-signed, so tls.crt and ca.crt are the same certificate.
             # trust-manager does not accept the same name and key for the source and the target.
             key: tls.crt
-        # Temporary: the public certificate of the old CA, so that the apps trust both CAs during the key
-        # change. Remove it after all certificates are signed by the new CA.
-        - inLine: |
-            -----BEGIN CERTIFICATE-----
-            MIIBkDCCATegAwIBAgIRAM8/yr1SNOnTXU/6i/zrFfUwCgYIKoZIzj0EAwIwKDEm
-            MCQGA1UEAxMdazhzLWludGVybmFsLWNhLmNsdXN0ZXIubG9jYWwwHhcNMjYxMjE5
-            MDA0ODM0WhcNMjcwMzE5MDA0ODM0WjAoMSYwJAYDVQQDEx1rOHMtaW50ZXJuYWwt
-            Y2EuY2x1c3Rlci5sb2NhbDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABHASB/Sd
-            GGE0jBigTGJMyGOkhLnV5/0uC3h/LNvCuW07U0wkzQwlWmXLjDyjpuDmA+fRquCJ
-            d0lk3IGk2WRgo8SjQjBAMA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/
-            MB0GA1UdDgQWBBTm8aUT/mcD+7jkZmZr7sMlzG7eQjAKBggqhkjOPQQDAgNHADBE
-            AiBZM4QAfkfexndMr7XtNRio8sW1CRpksLVgPYdYI5vjAAIgED4eU7Ha8hnkuIjq
-            ny2u/D4a4X83gRdogkZsvsCAmyw=
-            -----END CERTIFICATE-----
       target:
         secret:
           key: ca.crt
