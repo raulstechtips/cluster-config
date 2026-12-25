@@ -1,15 +1,18 @@
 internalCA:
   enabled: true
-  pushToInfisical: true
 wildcardCertificates:
   - name: live-serenewealth
     secretName: live-serenewealth-tls
     domain: serenewealth.io
     issuer: letsencrypt-production
+    reflector:
+      - serenewealth
   - name: prod-serenewealth
     secretName: prod-serenewealth-tls
     domain: prod.serenewealth.io
     issuer: letsencrypt-production
+    reflector:
+      - serenewealth
   - name: live-raulstechtips
     secretName: live-raulstechtips-tls
     domain: raulstechtips.dev
@@ -18,11 +21,3 @@ wildcardCertificates:
     secretName: prod-raulstechtips-tls
     domain: prod.raulstechtips.dev
     issuer: letsencrypt-production
-infisical:
-  projectSlug: k3s-ntpo
-  environmentSlug: prod
-  push:
-    hostAPI: https://infisical.prod.raulstechtips.dev/api
-    credentialsRef:
-      name: universal-auth-credentials
-      namespace: infisical
