@@ -1,0 +1,29 @@
+# trust-manager, the certificate issuers, the internal CA and the wildcard certificates.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cluster-certificates
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false
+spec:
+  project: platform
+  sources:
+    - repoURL: ghcr.io/raulstechtips/charts
+      chart: cluster-certificates
+      targetRevision: 0.1.0-feature-251-a20cf-1
+      helm:
+        releaseName: cluster-certificates
+        valueFiles:
+          - $values/apps/prod/cluster-certificates.yaml
+    - repoURL: https://github.com/raulstechtips/cluster-config.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  revisionHistoryLimit: 10
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
