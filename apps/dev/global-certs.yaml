@@ -1,22 +1,15 @@
-# Shared certificates and CA export from the global-certs chart.
+# Shared certificates and the internal CA from the global-certs chart.
 # No secret values here.
 internalCA:
   enabled: true
-  pushToInfisical: true
 wildcardCertificates:
   - name: dev-serenewealth
     secretName: dev-serenewealth-tls
     domain: dev.serenewealth.io
     issuer: letsencrypt-production
+    reflector:
+      - serenewealth
   - name: dev-raulstechtips
     secretName: dev-raulstechtips-tls
     domain: dev.raulstechtips.dev
     issuer: letsencrypt-production
-infisical:
-  projectSlug: k3s-ntpo
-  environmentSlug: dev
-  push:
-    hostAPI: https://infisical.prod.raulstechtips.dev/api
-    credentialsRef:
-      name: universal-auth-credentials
-      namespace: infisical
