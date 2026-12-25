@@ -1,9 +1,10 @@
 # Environment values for the upstream jetstack/cert-manager chart.
 # No secret values here.
 
-# CRDs are installed separately. This Application must not take ownership.
+# The chart installs the CRDs. keep adds helm.sh/resource-policy: keep.
 crds:
-  enabled: false
+  enabled: true
+  keep: true
 # The old Kustomize renderer omitted Helm hooks. Keep the same resource set.
 startupapicheck:
   enabled: false
