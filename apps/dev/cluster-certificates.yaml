@@ -1,0 +1,31 @@
+# Environment values for the cluster-certificates wrapper chart.
+# No secret values here.
+acme:
+  enabled: true
+  email: support@raulstechtips.dev
+  dnsZones:
+    - raulstechtips.dev
+    - serenewealth.io
+cloudflareToken:
+  enabled: true
+infisical:
+  authRef:
+    name: infisical-dev-universal-auth
+    namespace: default
+  projectSlug: k3s-ntpo
+  environmentSlug: dev
+  secretPath: /cloudflare
+  recursive: true
+internalCA:
+  enabled: true
+wildcardCertificates:
+  - name: dev-serenewealth
+    secretName: dev-serenewealth-tls
+    domain: dev.serenewealth.io
+    issuer: letsencrypt-production
+    reflector:
+      - serenewealth
+  - name: dev-raulstechtips
+    secretName: dev-raulstechtips-tls
+    domain: dev.raulstechtips.dev
+    issuer: letsencrypt-production
