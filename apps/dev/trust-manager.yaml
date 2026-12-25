@@ -5,30 +5,25 @@
 defaultPackage:
   enabled: false
 secretTargets:
+  # trust-manager can read all Secrets in the cluster, so that new namespaces get the CA automatically.
   enabled: true
-  # The only Secret that trust-manager can write.
+  # The only Secret that trust-manager can change.
   authorizedSecrets:
-    - raulstechtips-internal-ca
-app:
-  # Without this list, trust-manager can read all Secrets in the cluster.
-  # To share the CA with a new namespace, add it here and in the Bundle namespaceSelector.
-  targetNamespaces:
-    - serenewealth
+    - raulstechtips-internal-ca-key-pair
 extraObjects:
-  # Copies only ca.crt, not the CA private key, to the Secret raulstechtips-internal-ca.
+  # Copies only the CA certificate, not the private key, to all namespaces.
+  # The name is the Secret name that the apps already use.
   - apiVersion: trust.cert-manager.io/v1alpha1
     kind: Bundle
     metadata:
-      name: raulstechtips-internal-ca
-      annotations:
-        # Sync after the CRD and the webhook are ready.
-        argocd.argoproj.io/sync-wave: "1"
-        argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+      name: raulstechtips-internal-ca-key-pair
     spec:
       sources:
         - secret:
             name: raulstechtips-internal-ca-key-pair
-            key: ca.crt
+            # The CA is self-signed, so tls.crt and ca.crt are the same certificate.
+            # trust-manager does not accept the same name and key for the source and the target.
+            key: tls.crt
       target:
         secret:
           key: ca.crt
@@ -37,5 +32,9 @@ extraObjects:
               # CloudNativePG reloads the CA when this Secret changes.
               cnpg.io/reload: ""
         namespaceSelector:
-          matchLabels:
-            kubernetes.io/metadata.name: serenewealth
+          matchExpressions:
+            # The source Secret with the private key is in cert-manager. Never write to it.
+            - key: kubernetes.io/metadata.name
+              operator: NotIn
+              values:
+                - cert-manager
