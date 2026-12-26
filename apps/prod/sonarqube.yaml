@@ -10,6 +10,7 @@ sonarqube:
     size: 30Gi
 
 cnpg-cluster:
+  image: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
   backup:
     enabled: false
   storage:
