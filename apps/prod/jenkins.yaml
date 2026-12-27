@@ -105,6 +105,14 @@ additionalSecrets:
     jenkinsCredential:
       type: secretText
       description: "SonarQube analysis token for pipeline scans"
+  - name: renovate-github-app
+    secretPath: /jenkins/renovate
+    keys:
+      appID: GITHUB_APP_ID
+      privateKey: GITHUB_APP_PRIVATE_KEY
+    jenkinsCredential:
+      type: gitHubApp
+      description: "Renovate GitHub App"
 organizationFolders:
   - name: raulstechtips
     owner: raulstechtips
