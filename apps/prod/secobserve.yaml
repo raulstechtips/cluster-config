@@ -1,6 +1,8 @@
 ---
 cnpg-cluster:
   image: ghcr.io/cloudnative-pg/postgresql:17.4
+  storage:
+    size: 10Gi
 networkPolicy:
   oidc:
     enabled: true
