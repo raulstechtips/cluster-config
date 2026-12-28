@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: cnpg-operator
+  name: cnpg-controller
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-options: Delete=false
@@ -14,7 +14,7 @@ spec:
       helm:
         releaseName: cnpg
         valueFiles:
-          - $values/apps/dev/cnpg-operator.yaml
+          - $values/apps/dev/cnpg-controller.yaml
     - repoURL: https://github.com/raulstechtips/cluster-config.git
       targetRevision: main
       ref: values
