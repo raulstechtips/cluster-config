@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: longhorn
-      targetRevision: 1.1.0-main-100c1-10
+      targetRevision: 1.1.0-main-86ed9-11
       helm:
         releaseName: longhorn
         valueFiles:
