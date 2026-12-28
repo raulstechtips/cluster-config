@@ -1,23 +1,18 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: cnpg-operator
+  name: cnpg-controller
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-options: Delete=false
 spec:
   project: platform
   sources:
-    - repoURL: https://cloudnative-pg.github.io/charts
-      chart: cloudnative-pg
-      targetRevision: 0.29.2
+    - repoURL: ghcr.io/raulstechtips/charts
+      chart: cnpg-controller
+      targetRevision: 0.1.0-feature-253-709f1-1
       helm:
         releaseName: cnpg
-        valueFiles:
-          - $values/apps/prod/cnpg-operator.yaml
-    - repoURL: https://github.com/raulstechtips/cluster-config.git
-      targetRevision: main
-      ref: values
   destination:
     server: https://kubernetes.default.svc
     namespace: cnpg-system
@@ -27,9 +22,6 @@ spec:
       labels:
         pod-security.kubernetes.io/warn: restricted
         pod-security.kubernetes.io/audit: restricted
-    automated:
-      prune: false
-      selfHeal: true
     syncOptions:
       - CreateNamespace=true
       # The clusters and poolers CRDs are larger than the client-side apply annotation limit.
