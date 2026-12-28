@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: cnpg-controller
-      targetRevision: 0.1.0-feature-253-709f1-1
+      targetRevision: 0.1.0-main-dd984-1
       helm:
         releaseName: cnpg
   destination:
