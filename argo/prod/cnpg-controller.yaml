@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: cnpg-operator
+  name: cnpg-controller
   namespace: argocd
   annotations:
     argocd.argoproj.io/sync-options: Delete=false
@@ -14,7 +14,7 @@ spec:
       helm:
         releaseName: cnpg
         valueFiles:
-          - $values/apps/prod/cnpg-operator.yaml
+          - $values/apps/prod/cnpg-controller.yaml
     - repoURL: https://github.com/raulstechtips/cluster-config.git
       targetRevision: main
       ref: values
@@ -27,9 +27,6 @@ spec:
       labels:
         pod-security.kubernetes.io/warn: restricted
         pod-security.kubernetes.io/audit: restricted
-    automated:
-      prune: false
-      selfHeal: true
     syncOptions:
       - CreateNamespace=true
       # The clusters and poolers CRDs are larger than the client-side apply annotation limit.
