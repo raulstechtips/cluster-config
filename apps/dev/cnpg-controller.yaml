@@ -1,2 +1,0 @@
-# No differences from the cnpg-controller chart defaults.
-# Operator values go below cloudnative-pg, and plugin values below plugin-barman-cloud.

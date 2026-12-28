@@ -13,11 +13,6 @@ spec:
       targetRevision: 0.1.0-feature-253-709f1-1
       helm:
         releaseName: cnpg
-        valueFiles:
-          - $values/apps/dev/cnpg-controller.yaml
-    - repoURL: https://github.com/raulstechtips/cluster-config.git
-      targetRevision: main
-      ref: values
   destination:
     server: https://kubernetes.default.svc
     namespace: cnpg-system
