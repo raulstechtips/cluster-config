@@ -28,9 +28,6 @@ spec:
       jsonPointers:
         - /spec/preserveUnknownFields
   syncPolicy:
-    automated:
-      prune: false
-      selfHeal: true
     syncOptions:
       - CreateNamespace=true
       - RespectIgnoreDifferences=true

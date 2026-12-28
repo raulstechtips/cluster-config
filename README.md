@@ -50,7 +50,9 @@ Do these steps one time for each cluster. The example uses `dev`.
 
 **Sync rules:**
 
-* `root-dev` and the Applications in `argo/dev/` use auto-sync with `selfHeal: true` and `prune: false`.
+* `root-dev` uses auto-sync with `selfHeal: true` and `prune: false`. It keeps the Applications in `argo/dev/` up to date.
+* The Applications in `argo/dev/` use manual sync. Examine **App Diff** in the Argo CD UI, then click **Sync**.
+* The Applications in `argo/prod/` use auto-sync.
 * If you delete a file in `argo/dev/`, the Application stays. Delete it by hand after a check.
 * Do not put `resources-finalizer.argocd.argoproj.io` on an Application in `argo/dev/`. With this finalizer, a deleted Application also deletes all resources of the app (PVCs, databases).
 
@@ -91,7 +93,7 @@ Argo CD finds an Application by name and namespace. If you add a file to `argo/d
 
 8. Make sure that all pods are `Running` and the app is `Healthy`.
 
-9. In `argo/dev/<app>.yaml`, change `syncPolicy` to:
+9. Keep manual sync in `argo/dev/`. In `argo/prod/<app>.yaml`, change `syncPolicy` to:
 
    ```yaml
    syncPolicy:
