@@ -23,8 +23,5 @@ spec:
     namespace: traefik
   revisionHistoryLimit: 10
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
     syncOptions:
       - CreateNamespace=true
