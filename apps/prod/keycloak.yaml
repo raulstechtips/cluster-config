@@ -23,6 +23,13 @@ ingressRoute:
       tlsSecretName: prod-raulstechtips-tls
 cnpg-cluster:
   image: ghcr.io/cloudnative-pg/postgresql:17.4
+  walStorage:
+    # Postgres keeps WAL files here while S3 is not available. A full volume stops the database.
+    size: 10Gi
+  # Longhorn backups. Barman replaces them.
   backup:
+    enabled: false
+  # Full backups and WAL files to Backblaze B2. The bucket and the S3 key path are the chart defaults.
+  barmanCloudBackup:
     enabled: true
     schedule: "0 0 0 * * *"
