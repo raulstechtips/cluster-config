@@ -1,7 +1,2 @@
-replicaCount: 2
-resources:
-  requests:
-    cpu: 100m
-    memory: 100Mi
-  limits:
-    memory: 256Mi
+# No differences from the cnpg-controller chart defaults.
+# Operator values go below cloudnative-pg, and plugin values below plugin-barman-cloud.
