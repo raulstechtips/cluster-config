@@ -29,7 +29,13 @@ cnpg-cluster:
     storageClass: longhorn-storage-class-cnpg
   walStorage:
     storageClass: longhorn-storage-class-cnpg
+    # Postgres keeps WAL files here while S3 is not available. A full volume stops the database.
+    size: 5Gi
+  # Longhorn backups. Barman replaces them.
   backup:
+    enabled: false
+  # Full backups and WAL files to Backblaze B2. The bucket and the S3 key path are the chart defaults.
+  barmanCloudBackup:
     enabled: true
     schedule: "0 40 0 * * *"
 infisical-standalone:
