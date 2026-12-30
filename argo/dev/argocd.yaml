@@ -12,7 +12,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: argocd
-      targetRevision: 1.7.0-main-0e4df-27
+      targetRevision: 1.7.0-main-2c88a-29
       helm:
         releaseName: argocd
         valueFiles:
