@@ -10,7 +10,7 @@ spec:
   sources:
     - repoURL: ghcr.io/raulstechtips/charts
       chart: keycloak
-      targetRevision: 1.2.0
+      targetRevision: 1.2.1
       helm:
         releaseName: keycloak
         valueFiles:
