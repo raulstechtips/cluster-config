@@ -22,7 +22,6 @@ ingressRoute:
       host: keycloak.prod.raulstechtips.dev
       tlsSecretName: prod-raulstechtips-tls
 cnpg-cluster:
-  image: ghcr.io/cloudnative-pg/postgresql:17.12-system-trixie
   walStorage:
     # Postgres keeps WAL files here while S3 is not available. A full volume stops the database.
     size: 5Gi
